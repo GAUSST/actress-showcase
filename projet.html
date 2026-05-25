@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Projet jquery: les meilleures actrices</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-compatible" content="ie=edge">
+        <link rel="stylesheet" href="projet.css"> 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Limelight&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Lobster+Two&display=swap" rel="stylesheet">
+        
+    </head>
+    <body>
+        <header>
+        <h1>Top 5 des meilleures actrices</h1>
+        </header>
+        <section id="sec">
+            <ul>
+                <li>
+                    <div id="part1" class="image">
+                        <div class="bw"></div>
+                        <div class="color"></div>
+                    </div>
+                    <div class="info">
+                        <h2>Scarlett <br> Johanson</h2>
+                        <h3>Ses meilleures films</h3>
+                        <p>Lucy</p>
+                        <p>The island</p>
+                        <p>Lost In Translation</p>
+                    </div>
+                </li>
+                <li>
+                    <div id="part2" class="image">
+                        <div class="bw"></div>
+                        <div class="color"></div>
+                    </div>
+                    <div class="info">
+                        <h2> Malalie <br> Porlman</h2>
+                        <h3>Ses meilleures films</h3>
+                        <p>Black Swan</p>
+                        <p>Star Wars</p>
+                        <p>Leon</p>
+                    </div>
+                </li>
+                <li>
+                    <div id="part3" class="image">
+                        <div class="bw"></div>
+                        <div class="color"></div>
+                    </div>
+                    <div class="info">
+                        <h2>Jessica <br> Alba</h2>
+                        <h3>Ses meilleures films</h3>
+                        <p>Awake</p>
+                        <p>Sin City</p>
+                        <p>Fantastique Four</p>
+                    </div>
+                </li>
+                <li>
+                    <div id="part4" class="image">
+                        <div class="bw"></div>
+                        <div class="color"></div>
+                    </div>
+                    <div class="info">
+                        <h2>Rachel <br> Mcadams</h2>
+                        <h3>Ses meilleures films</h3>
+                        <p>the Notebook</p>
+                        <p>the Vow</p>
+                        <p>The Time Traveler's wife</p>
+                    </div>
+                </li>
+                <li>
+                    <div id="part5" class="image">
+                        <div class="bw"></div>
+                        <div class="color"></div>
+                    </div>
+                    <div class="info">
+                        <h2>Marion <br> Cotillard</h2>
+                        <h3>Ses meilleures films</h3>
+                        <p>Jeux D'enfant</p>
+                        <p>Les Petit mouchoirs</p>
+                        <p>Inception</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+            <button class="but">Scarlett Sohanson</button>
+            <button class="but">Malalie Porlman</button>
+            <button class="but">&nbsp;&nbsp;Jessica &nbsp;&nbsp;&nbsp; Alba</button>
+            <button class="but"> Rachel Mcadams</button>
+            <button class="but">Marion Cotillard</button>
+            <div style="height: 200px;"></div>
+        <script src="jquery-3.6.0.min.js"></script>
+        <script >
+        $(document).ready(function(){
+
+             var li= $('#sec ul').children('li'),
+                 opennumb=-1,
+                 openclick= function(){
+                    
+                    li.click(function(){
+                        li.animate({width:'140px'},400);
+                        li.find('.color').animate({left:'140px'},400);
+                         imageparent= $(this).index();
+                        var item= li.eq(imageparent),// il est comme chartAt on lui donne une nombre et il cherche son correspondant
+                            color= item.find('.color');
+                         
+                        if(opennumb==imageparent){
+                            li.animate({width:'140px'},400);
+                            li.find('.color').animate({left:'140px'},400);
+                            opennumb= -1;
+                        }else{
+                            color.animate({left:'-=140px'},400) ;
+                            item.animate({width:'380px'},400);
+                            opennumb= imageparent;
+                        }
+                        
+                    });
+
+                    $('button').click(function(){
+                        li.animate({width:'140px'},400);
+                        li.find('.color').animate({left:'140px'},400);
+                        var imageparent= $(this).index()-2,
+                            item= li.eq(imageparent),// il est comme chartAt on lui donne une nombre et il cherche son correspondant
+                            color= item.find('.color');
+                         
+                        if(opennumb==imageparent){
+                            li.animate({width:'140px'},400);
+                            li.find('.color').animate({left:'140px'},400);
+                            opennumb= -1;
+                        }else{
+                            color.animate({left:'-=140px'},400) ;
+                            item.animate({width:'380px'},400);
+                            opennumb= imageparent;
+                        }
+                    });
+                 }  ;
+                 openclick();
+    
+        });
+        
+        </script>
+    </body>
+    
+</html>
